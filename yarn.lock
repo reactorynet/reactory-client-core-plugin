@@ -2483,6 +2483,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@mongodb-js/saslprep@npm:^1.1.0":
+  version: 1.6.5
+  resolution: "@mongodb-js/saslprep@npm:1.6.5"
+  dependencies:
+    sparse-bitfield: "npm:^3.0.3"
+  checksum: 10c0/2ff93fa0d81f84690371d9fa5c0d83692639e7e7509e8a79179bc52bfe8edc4b867ce4ee3b9cf5d53f68cc4d3d63a52c1dcec1c5273bc777f0ee3e06bc1dcff5
+  languageName: node
+  linkType: hard
+
 "@mongodb-js/saslprep@npm:^1.3.0":
   version: 1.4.6
   resolution: "@mongodb-js/saslprep@npm:1.4.6"
@@ -2987,7 +2996,7 @@ __metadata:
     mocha: "npm:9.2.2"
     moment: "npm:^2.29.4"
     mongodb: "npm:4.5.0"
-    mongoose: "npm:6.8.3"
+    mongoose: "npm:6.13.13"
     object-mapper: "npm:6.2.0"
     react: "npm:17.0.2  "
     react-dom: "npm:17.0.2"
@@ -4553,7 +4562,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"bson@npm:^4.6.2, bson@npm:^4.7.0":
+"bson@npm:^4.6.2, bson@npm:^4.7.2":
   version: 4.7.2
   resolution: "bson@npm:4.7.2"
   dependencies:
@@ -7143,7 +7152,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mongodb-connection-string-url@npm:^2.5.2, mongodb-connection-string-url@npm:^2.5.4":
+"mongodb-connection-string-url@npm:^2.5.2, mongodb-connection-string-url@npm:^2.6.0":
   version: 2.6.0
   resolution: "mongodb-connection-string-url@npm:2.6.0"
   dependencies:
@@ -7163,21 +7172,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mongodb@npm:4.12.1":
-  version: 4.12.1
-  resolution: "mongodb@npm:4.12.1"
+"mongodb@npm:4.17.2":
+  version: 4.17.2
+  resolution: "mongodb@npm:4.17.2"
   dependencies:
     "@aws-sdk/credential-providers": "npm:^3.186.0"
-    bson: "npm:^4.7.0"
-    mongodb-connection-string-url: "npm:^2.5.4"
-    saslprep: "npm:^1.0.3"
+    "@mongodb-js/saslprep": "npm:^1.1.0"
+    bson: "npm:^4.7.2"
+    mongodb-connection-string-url: "npm:^2.6.0"
     socks: "npm:^2.7.1"
   dependenciesMeta:
     "@aws-sdk/credential-providers":
       optional: true
-    saslprep:
+    "@mongodb-js/saslprep":
       optional: true
-  checksum: 10c0/504e943fb3038400bf374a9cf596c64b731e71ded9009e927e9c80fb46ed9bc670e5ad9e14642390f1222b0e9d778fae8255fd4ffebfdccaddf033ab9d5303af
+  checksum: 10c0/5434d995dc2173d78218ca858555c132a8354e30ac3e7ca4852ccaf5e8d3fdab4dc51a16db2a2b4096d9b8e6df799645eb9ffb0fb54cb814e4493996a4cd2b05
   languageName: node
   linkType: hard
 
@@ -7245,18 +7254,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mongoose@npm:6.8.3":
-  version: 6.8.3
-  resolution: "mongoose@npm:6.8.3"
+"mongoose@npm:6.13.13":
+  version: 6.13.13
+  resolution: "mongoose@npm:6.13.13"
   dependencies:
-    bson: "npm:^4.7.0"
+    bson: "npm:^4.7.2"
     kareem: "npm:2.5.1"
-    mongodb: "npm:4.12.1"
+    mongodb: "npm:4.17.2"
     mpath: "npm:0.9.0"
-    mquery: "npm:4.0.3"
+    mquery: "npm:4.0.4"
     ms: "npm:2.1.3"
     sift: "npm:16.0.1"
-  checksum: 10c0/8c1f4e019294c8ad21fd5e4f49c8fb97b5446f436c79f17a915678d4643c581a5663e3f9a50dbc1580df1f49458878796b29e6d42c29333e7dc1b018690bfcfc
+  checksum: 10c0/9895a5434c83c8113b6796e655d3795cd463f5af92ddc2cbc6b2f80ded7246dace54d2a64d56c8be8bd9ff792f2e89da537b932c876f72c5a8a5ee2c03657c2a
   languageName: node
   linkType: hard
 
@@ -7267,12 +7276,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mquery@npm:4.0.3":
-  version: 4.0.3
-  resolution: "mquery@npm:4.0.3"
+"mquery@npm:4.0.4":
+  version: 4.0.4
+  resolution: "mquery@npm:4.0.4"
   dependencies:
     debug: "npm:4.x"
-  checksum: 10c0/771eb00466f2c1a1342737fa0379d50c21bb6c09545d6fa4488a81c096a62548ec2080d53e5ead57c8e19f7354d3315e2403878abfb5a6bc8f3e732236874374
+  checksum: 10c0/fe9eb6920768343d3f66aa864f3928856483491e10e13a86f8dbf25c0c4551522061d6966e24023282258feedea2df1669051258aa11b80601298f701b732d0b
   languageName: node
   linkType: hard
 
