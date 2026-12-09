@@ -103,7 +103,7 @@
     "localforage": "1.10.0",
     "mocha": "9.2.2",
     "moment": "^2.29.4",
-    "mongodb": "4.5.0",
+    "mongodb": "7.8.0",
     "mongoose": "6.8.3",
     "object-mapper": "6.2.0",
     "react": "17.0.2  ",
