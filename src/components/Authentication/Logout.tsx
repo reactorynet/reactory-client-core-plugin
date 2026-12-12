@@ -8,7 +8,8 @@ interface ILogoutDependencies {
 
 /**
  * Logout component with a brief visual transition before redirecting.
- * Calls `reactory.logout()` and navigates to the root route.
+ * Calls `reactory.logout()` and navigates to the login route. A signed-out
+ * session only retains the anonymous catalog, so `/` may not exist for it.
  */
 const Logout: React.FunctionComponent<Reactory.IReactoryComponentProps> = (props) => {
   const { reactory } = props;
@@ -43,7 +44,7 @@ const Logout: React.FunctionComponent<Reactory.IReactoryComponentProps> = (props
     // Brief visual delay before redirecting
     const timer = setTimeout(() => {
       setVisible(false);
-      setTimeout(() => navigate('/'), 400);
+      setTimeout(() => navigate('/login'), 400);
     }, 1200);
     return () => clearTimeout(timer);
   }, []);
