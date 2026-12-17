@@ -104,13 +104,19 @@ const LoginCard: React.FunctionComponent<IReactoryLoginProps> = (
 
   const passwordRef = React.useRef<HTMLDivElement>(null);
 
-  const redirectOnLogin =
-    !reactory.utils.lodash.isNil(reactory.queryObject) && reactory.queryObject.r
-      ? reactory.queryObject.r
-      : '/';
-
   const { useNavigate } = ReactRouterDom;
   const navigate = useNavigate();
+
+  // `queryObject` is captured once at boot, so a sign-out redirect that
+  // navigates to `/login?r=…` inside the SPA would be read as "/". Read the
+  // live location first and fall back to the boot snapshot for older callers.
+  const liveReturnTo =
+    typeof window !== 'undefined' && window.location
+      ? new URLSearchParams(window.location.search).get('r')
+      : null;
+  const redirectOnLogin = liveReturnTo
+    || (!reactory.utils.lodash.isNil(reactory.queryObject) && reactory.queryObject.r)
+    || '/';
 
   // Trigger mount animation
   React.useEffect(() => {
