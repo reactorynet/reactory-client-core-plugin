@@ -1,4 +1,5 @@
 import Reactory from '@reactorynet/reactory-core';
+import { loginFailureMessage } from './loginFailure';
 
 interface LoginDependencies {
   Logo: (props: any, context: any) => JSX.Element;
@@ -90,6 +91,13 @@ const LoginCard: React.FunctionComponent<IReactoryLoginProps> = (
   const [password, setPassword] = React.useState<string>('');
   const [showPassword, setShowPassword] = React.useState<boolean>(false);
   const [loginError, setLoginError] = React.useState<string | null>(null);
+  // Why the last provider sign-in failed, when the server sent the browser back here
+  const [providerError, setProviderError] = React.useState<string | null>(() =>
+    loginFailureMessage(
+      typeof window !== 'undefined' && window.location ? window.location.search : '',
+      (key, options) => String(reactory.i18n.t(key, options)),
+    ),
+  );
   const [busy, setBusy] = React.useState<boolean>(false);
   const [mounted, setMounted] = React.useState<boolean>(false);
   const [version, setVersion] = React.useState<number>(1);
@@ -560,6 +568,18 @@ const LoginCard: React.FunctionComponent<IReactoryLoginProps> = (
                   )}
                 </Typography>
               </Box>
+
+              {/* Failed provider sign-in: above the form, as a tenant may have no local form */}
+              {providerError && (
+                <Alert
+                  severity="error"
+                  onClose={() => setProviderError(null)}
+                  variant="outlined"
+                  sx={{ borderRadius: 2, mb: 3 }}
+                >
+                  {providerError}
+                </Alert>
+              )}
 
               {/* Auth components (local form) */}
               {authComponents}
